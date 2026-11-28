@@ -83,6 +83,14 @@ shasum -a 256 -c Forthy-macos-aarch64.zip.sha256
   history and typing in any keyboard layout work), and open tabs stay alive while you
   switch around. The shell starts at a compact 11 px with tight line spacing, and
   **Settings → Appearance → Terminal font size** resizes it live.
+- **Read-only connections** — the connection dialog can mark a connection read-only:
+  SQL writes and DDL, PHP and Tinker runs, Artisan commands, Storage uploads and deletes,
+  log clearing and the Docker shell are refused by the app and by the bridge, and the
+  database sessions themselves are opened read-only. A `READ-ONLY` pill in the title bar
+  (plus a status-bar entry and shields on the cards and in Workbench) shows the policy;
+  **Allow writes for this session…** unlocks it until you close, switch or lock the
+  connection, and the unlock is never saved. A production connection asks you to type its
+  name before unlocking.
 - **Locks** — optionally ask macOS to authenticate with Touch ID or the Mac account
   password before the app opens or before a chosen project does. Locked connections stay
   marked, and Forthy stores only a flag — never a password.

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.14.6 — 2026-11-28
+
+A safety release: a connection can be marked read-only, so exploring a live server cannot
+change it by accident.
+
+- **Read-only connections** — the connection dialog has a **Read-only connection** switch.
+  While it is on, SQL writes and DDL, PHP and Tinker runs, every Artisan command, Storage
+  uploads and deletes, **Clear log** and the Docker shell are refused by the app and by the
+  bridge, and the SQL sessions themselves are opened read-only
+  (`SET SESSION TRANSACTION READ ONLY` / `PRAGMA query_only = ON`), so a statement that
+  slips past the interface still cannot write. Reading — paging, exports, logs, previews,
+  git and diagnostics — keeps working.
+- **You can see it** — a `READ-ONLY` pill in the title bar (its menu offers **Allow writes
+  for this session…**, **Edit connection…** and **Lock writes again**), an entry in the
+  status bar, a shield on the start-page cards and in Workbench, banners in SQL, Artisan
+  and Storage, and inactive action buttons that say why. A production connection
+  (`APP_ENV=production`) asks you to type the connection name before unlocking.
+- **The unlock lasts one session** — **Allow writes for this session…** turns the pill into
+  `WRITES ON`; closing, switching or locking the connection (or **Lock Now**) turns it back,
+  and the unlock is never saved. Exported connection files keep the flag.
+- **A cleaner Docker log tail** — the log tab has a compact **Tail** menu with the numbers
+  50, 100, 200, 500, 2 000 and 5 000 (200 by default); picking one restarts the stream at
+  that tail.
+
 ## 0.14.5 — 2026-11-27
 
 A branding follow-up: one sign everywhere, and a connecting screen that explains itself.
