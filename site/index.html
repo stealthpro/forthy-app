@@ -206,11 +206,14 @@
             <div class="slider-tabs" role="tablist" aria-label="Features">
               <button type="button" role="tab" id="tab-tinker" aria-controls="panel-tinker" aria-selected="true" class="slider-tab">Tinker</button>
               <button type="button" role="tab" id="tab-database" aria-controls="panel-database" aria-selected="false" tabindex="-1" class="slider-tab">Database</button>
+              <button type="button" role="tab" id="tab-sql" aria-controls="panel-sql" aria-selected="false" tabindex="-1" class="slider-tab">SQL console</button>
               <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1" class="slider-tab">Models</button>
               <button type="button" role="tab" id="tab-artisan" aria-controls="panel-artisan" aria-selected="false" tabindex="-1" class="slider-tab">Artisan</button>
-              <button type="button" role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="false" tabindex="-1" class="slider-tab">Routes &amp; config</button>
+              <button type="button" role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="false" tabindex="-1" class="slider-tab">Routes</button>
+              <button type="button" role="tab" id="tab-config" aria-controls="panel-config" aria-selected="false" tabindex="-1" class="slider-tab">Config</button>
               <button type="button" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" tabindex="-1" class="slider-tab">Logs</button>
-              <button type="button" role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1" class="slider-tab">Files</button>
+              <button type="button" role="tab" id="tab-storage" aria-controls="panel-storage" aria-selected="false" tabindex="-1" class="slider-tab">Storage</button>
+              <button type="button" role="tab" id="tab-docker" aria-controls="panel-docker" aria-selected="false" tabindex="-1" class="slider-tab">Docker</button>
             </div>
 
             <div class="slider-viewport" data-slider-viewport>
@@ -231,6 +234,15 @@
                   <div class="slider-copy">
                     <h3>A database explorer</h3>
                     <p>Browse tables and views with a typed filter builder, sort and page through rows, and inspect indexes and foreign keys. Export the filtered rows to CSV or JSON, and ask for an exact row count only when you need one.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-sql" aria-labelledby="tab-sql" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/sql.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="SQL console with a multi-statement script and two result sets" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>SQL console</h3>
+                    <p>Run SQL as a script: statements are split and classified before any of them runs, and each result comes back with its own timing and affected rows. Writes need the explicit toggle, a read-only connection refuses them in the app and in the bridge, and any read result can be exported with every row.</p>
                   </div>
                 </article>
                 <article class="slider-panel" role="tabpanel" id="panel-models" aria-labelledby="tab-models" aria-hidden="true">
@@ -256,8 +268,17 @@
                     <img src="screenshots/routes.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The /users route: middleware, resolved URL and route() helper" />
                   </figure>
                   <div class="slider-copy">
-                    <h3>Routes and config</h3>
-                    <p>Read the running route table — middleware, handlers, resolved URLs — and the real configuration tree, with secrets masked. The project&#39;s <code>.env</code> opens in a read-only modal where secret-looking values stay masked until you reveal them — with its own find bar over the visible rows, a match counter and arrows.</p>
+                    <h3>Routes</h3>
+                    <p>Read the running route table — middleware, handlers, resolved URLs — and the <code>route()</code> helper of the route you open. The list comes from the booted application, not from scanning source files.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-config" aria-labelledby="tab-config" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/config.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="config/app with the application key masked" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Config</h3>
+                    <p>Browse the configuration tree the application actually resolved, with secrets masked by key name. The project&#39;s <code>.env</code> opens in a read-only modal where secret-looking values stay masked until you reveal them, with its own find bar, match counter and arrows.</p>
                   </div>
                 </article>
                 <article class="slider-panel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" aria-hidden="true">
@@ -269,13 +290,22 @@
                     <p>Follow single, daily or custom log files. Levels and stack traces are parsed, traces collapse until you need them, and the view is always read-only.</p>
                   </div>
                 </article>
-                <article class="slider-panel" role="tabpanel" id="panel-files" aria-labelledby="tab-files" aria-hidden="true">
+                <article class="slider-panel" role="tabpanel" id="panel-storage" aria-labelledby="tab-storage" aria-hidden="true">
                   <figure class="window">
                     <img src="screenshots/storage.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="CSV preview with search in the Storage modal" />
                   </figure>
                   <div class="slider-copy">
-                    <h3>Your application's files</h3>
-                    <p>Every filesystem disk from <code>config/filesystems.php</code> opens its own file-manager tab: preview images, CSV, Excel, Word and PDF in place, download a whole folder as an archive, upload with a destination-first dialog that marks each replacement before it happens, and delete a file or a folder after a counted confirmation while <code>.gitignore</code>-style placeholders stay locked. Nothing is indented into a tree, so a folder ten levels deep is one click away.</p>
+                    <h3>Storage</h3>
+                    <p>Every filesystem disk from <code>config/filesystems.php</code> opens its own file-manager tab: preview images, CSV, Excel, Word and PDF in place, download a whole folder as an archive, upload with a destination-first dialog that marks each replacement before it happens, and delete a file or a folder after a counted confirmation. Project files open the whole project folder in the same read-only browser, hidden entries such as <code>.env</code> and <code>.gitignore</code> included.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-docker" aria-labelledby="tab-docker" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/docker.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The Docker module: containers with ports and status, and an Exec shell running php -v" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Docker</h3>
+                    <p>When the project runs inside a container, the Docker module lists that runtime's containers with ports, status and Compose labels. Open a read-only info modal with image, command, mounts and working directory, follow Logs in a tab, or open a real interactive Exec shell — a PTY keeps colours, arrow-key history and Ctrl+C working.</p>
                   </div>
                 </article>
               </div>

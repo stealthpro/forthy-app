@@ -1271,8 +1271,18 @@ pre {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Ten tabs, five per row on every narrow screen. */
+  .slider-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
   .slider-tab {
-    flex: none;
+    padding: 8px 6px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
   }
 
   .float-chip {
@@ -1287,6 +1297,11 @@ pre {
 
   .hero h1 {
     font-size: clamp(2.35rem, 9vw, 3rem);
+  }
+
+  .slider-tab {
+    padding: 7px 3px;
+    font-size: 11px;
   }
 
   .hero-actions .button {
