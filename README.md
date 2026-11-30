@@ -137,6 +137,10 @@ Every frame comes from the same demo project (`acme`) with fictional paths and d
 | --- | --- |
 | ![Searching for user across models, tables, snippets and runs](docs/screenshots/palette.jpg) | ![Settings: theme, font size and editor options](docs/screenshots/settings.jpg) |
 
+| SQL console | Docker |
+| --- | --- |
+| ![SQL console with a two-statement script and both result sets](docs/screenshots/sql.jpg) | ![The Docker module: containers with state, ports and Compose labels, and an Exec shell](docs/screenshots/docker.jpg) |
+
 ### AI & MCP
 
 Settings → **AI & MCP** turns the optional local server on, picks its read-only tool
