@@ -7,14 +7,31 @@
     <title>Forthy — a native Laravel workbench for macOS</title>
     <meta
       name="description"
-      content="Run PHP in the real context of your Laravel app. Structured dumps, models, tables, routes, config, Artisan, logs and the app's own files — local, Docker, SSH or Kubernetes."
+      content="Run PHP in the real context of your Laravel app. Structured dumps, models, tables, routes, config, Artisan, logs and the app's own files — local, Docker, SSH or Kubernetes — plus a read-only MCP server for your AI agents."
     />
     <link rel="canonical" href="https://stealthpro.github.io/forthy-app/" />
-    <meta name="theme-color" content="#090b10" />
+    <meta name="theme-color" content="#07080c" />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="styles.css?v=0.15.0" />
+    <noscript>
+      <style>
+        .slider-tabs,
+        .slider-controls {
+          display: none;
+        }
+        .slider-track {
+          display: block;
+        }
+        .slider-panel {
+          margin-bottom: 28px;
+        }
+        .slider-panel[aria-hidden="true"] {
+          display: block;
+        }
+      </style>
+    </noscript>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Forthy" />
@@ -41,18 +58,18 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
+    <header class="site-header" data-header>
       <div class="wrap header-inner">
-        <a class="brand" href="./" aria-label="Forthy — home">
-          <img class="brand-mark" src="favicon.svg" alt="" aria-hidden="true" width="26" height="26" />
+        <a class="brand" href="#top" aria-label="Forthy — home">
+          <img class="brand-mark" src="favicon.svg" alt="" aria-hidden="true" width="28" height="28" />
           <span>Forthy</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="#screenshots">Screenshots</a>
-          <a href="#install">Install</a>
-          <a href="#faq">FAQ</a>
+          <a href="#features" data-nav="features">Features</a>
+          <a href="#ai" data-nav="ai">AI &amp; MCP</a>
+          <a href="#install" data-nav="install">Install</a>
+          <a href="#faq" data-nav="faq">FAQ</a>
         </nav>
 
         <div class="header-actions">
@@ -68,18 +85,40 @@
               />
             </svg>
           </a>
-          <a class="button button-primary button-small" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip">
+          <a
+            class="button button-primary button-small"
+            href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip"
+          >
             Download
           </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-mobile-nav hidden>
+        <a href="#features">Features</a>
+        <a href="#ai">AI &amp; MCP</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="button button-primary button-small" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip">Download for macOS</a>
+      </nav>
     </header>
 
     <main id="main">
-      <section class="hero">
+      <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">macOS · Apple Silicon</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> macOS · Apple Silicon</p>
             <h1>The Laravel console<br /><span class="accent">you actually want.</span></h1>
             <p class="lead">
               Forthy is a native workbench for running PHP in the real context of your
@@ -98,20 +137,26 @@
                 View on GitHub
               </a>
             </div>
-            <p class="fine-print">
+            <p class="hero-meta">
               Free download · Proprietary license · No telemetry · macOS 11 or later
             </p>
           </div>
 
           <figure class="hero-shot">
-            <img
-              src="screenshots/workspace.jpg"
-              width="1920"
-              height="1200"
-              alt="Forthy Workbench: a warm session, a nested dump tree and the query count"
-              fetchpriority="high"
-              decoding="async"
-            />
+            <div class="window">
+              <img
+                src="screenshots/workspace.jpg"
+                width="1920"
+                height="1200"
+                alt="Forthy Workbench: a warm session, a nested dump tree and the query count"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <span class="float-chip float-chip-ai">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" /></svg>
+              Read-only MCP server
+            </span>
             <figcaption class="sr-only">
               The Forthy workbench after running PHP in a demo Laravel application.
             </figcaption>
@@ -121,26 +166,26 @@
 
       <section class="runtimes" aria-labelledby="runtimes-title">
         <div class="wrap">
-          <h2 class="section-title small" id="runtimes-title">One app. Four runtimes.</h2>
-          <p class="section-lead">
-            The same editor, dumps and inspector whichever machine actually runs the code.
-          </p>
+          <div class="runtimes-head">
+            <h2 class="runtimes-title" id="runtimes-title">One app. Four runtimes.</h2>
+            <p>The same editor, dumps and inspector whichever machine actually runs the code.</p>
+          </div>
           <ul class="runtime-grid">
             <li>
-              <span class="runtime-name">Local</span>
-              <span class="runtime-note">PHP on this Mac</span>
+              <span class="runtime-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></span>
+              <span><span class="runtime-name">Local</span><span class="runtime-note">PHP on this Mac</span></span>
             </li>
             <li>
-              <span class="runtime-name">Docker</span>
-              <span class="runtime-note">A Compose service</span>
+              <span class="runtime-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4zM4 12h16M9 7v10M13 14h4M13 16h3" /></svg></span>
+              <span><span class="runtime-name">Docker</span><span class="runtime-note">A Compose service</span></span>
             </li>
             <li>
-              <span class="runtime-name">SSH</span>
-              <span class="runtime-note">Key, agent or password</span>
+              <span class="runtime-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="m8 9-3 3 3 3M16 9l3 3-3 3" /></svg></span>
+              <span><span class="runtime-name">SSH</span><span class="runtime-note">Key, agent or password</span></span>
             </li>
             <li>
-              <span class="runtime-name">Kubernetes</span>
-              <span class="runtime-note">Context, namespace, pod — from lists</span>
+              <span class="runtime-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg></span>
+              <span><span class="runtime-name">Kubernetes</span><span class="runtime-note">Context, namespace, pod — from lists</span></span>
             </li>
           </ul>
         </div>
@@ -157,271 +202,137 @@
             </p>
           </div>
 
-          <div class="feature-grid">
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" /></svg>
-              </span>
-              <h3>Tinker with structure</h3>
-              <p>
-                Run PHP in a warm session and read dumps as native trees: models,
-                collections, arrays, exceptions. Every query arrives with bindings, the
-                file that triggered it and timing.
-              </p>
-            </article>
+          <div class="slider" data-slider>
+            <div class="slider-tabs" role="tablist" aria-label="Features">
+              <button type="button" role="tab" id="tab-tinker" aria-controls="panel-tinker" aria-selected="true" class="slider-tab">Tinker</button>
+              <button type="button" role="tab" id="tab-database" aria-controls="panel-database" aria-selected="false" tabindex="-1" class="slider-tab">Database</button>
+              <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1" class="slider-tab">Models</button>
+              <button type="button" role="tab" id="tab-artisan" aria-controls="panel-artisan" aria-selected="false" tabindex="-1" class="slider-tab">Artisan</button>
+              <button type="button" role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="false" tabindex="-1" class="slider-tab">Routes &amp; config</button>
+              <button type="button" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" tabindex="-1" class="slider-tab">Logs</button>
+              <button type="button" role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1" class="slider-tab">Files</button>
+            </div>
 
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9h6M7 13h10M7 17h4" /></svg>
-              </span>
-              <h3>Artisan, searchable</h3>
-              <p>
-                Find any command by name, pin favorites above the list and stream output
-                into its own console tab. Aliases are deduplicated; history keeps the rest.
-              </p>
-            </article>
-
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10" /></svg>
-              </span>
-              <h3>Models and relations</h3>
-              <p>
-                Open a model as a reference page: real columns, casts, relations, methods
-                and scopes. Follow a relation to the next model without losing your place.
-              </p>
-            </article>
-
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M9 10v9M13 13h4M13 16h4" /></svg>
-              </span>
-              <h3>A database explorer</h3>
-              <p>
-                Browse tables and views with a typed filter builder, sort and page through
-                rows, and inspect indexes and foreign keys. Export the filtered rows to CSV or
-                JSON, and ask for an exact row count only when you need one.
-              </p>
-            </article>
-
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5" /></svg>
-              </span>
-              <h3>Routes and config</h3>
-              <p>
-                Read the running route table — middleware, handlers, resolved URLs — and
-                the real configuration tree, with secrets masked. The project's
-                <code>.env</code> opens in a read-only modal where secret-looking values
-                stay masked until you reveal them — with its own find bar over the visible
-                rows, a match counter and arrows.
-              </p>
-            </article>
-
-            <article class="feature">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
-              </span>
-              <h3>Logs that follow</h3>
-              <p>
-                Follow single, daily or custom log files. Levels and stack traces are
-                parsed, traces collapse until you need them, and the view is always
-                read-only.
-              </p>
-            </article>
-
-            <article class="feature feature-wide">
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M3 7a1 1 0 0 1 1-1h4.6l2 2H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 11h18" /></svg>
-              </span>
-              <div>
-                <h3>Your application's files</h3>
-                <p>
-                  Every filesystem disk from <code>config/filesystems.php</code> opens its
-                  own file-manager tab: preview images, CSV, Excel, Word and PDF in place,
-                  download a whole folder as an archive, upload with a
-                  destination-first dialog that marks each replacement before it happens,
-                  and delete a file or a folder after a counted confirmation while
-                  `.gitignore`-style placeholders stay locked. Nothing is indented into a
-                  tree, so a folder ten levels deep is one click away.
-                </p>
+            <div class="slider-viewport" data-slider-viewport>
+              <div class="slider-track" data-slider-track>
+                <article class="slider-panel" role="tabpanel" id="panel-tinker" aria-labelledby="tab-tinker">
+                  <figure class="window">
+                    <img src="screenshots/workspace.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Forthy Workbench: a warm session, a nested dump tree and the query count" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Tinker with structure</h3>
+                    <p>Run PHP in a warm session and read dumps as native trees: models, collections, arrays, exceptions. Every query arrives with bindings, the file that triggered it and timing.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-database" aria-labelledby="tab-database" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/database.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The users table filtered to admins, with the structure panel" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>A database explorer</h3>
+                    <p>Browse tables and views with a typed filter builder, sort and page through rows, and inspect indexes and foreign keys. Export the filtered rows to CSV or JSON, and ask for an exact row count only when you need one.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-models" aria-labelledby="tab-models" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/model.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The User model: columns, relations and scopes" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Models and relations</h3>
+                    <p>Open a model as a reference page: real columns, casts, relations, methods and scopes. Follow a relation to the next model without losing your place.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-artisan" aria-labelledby="tab-artisan" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/artisan.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="php artisan about in a console tab" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Artisan, searchable</h3>
+                    <p>Find any command by name, pin favorites above the list and stream output into its own console tab. Aliases are deduplicated; history keeps the rest.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-routes" aria-labelledby="tab-routes" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/routes.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The /users route: middleware, resolved URL and route() helper" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Routes and config</h3>
+                    <p>Read the running route table — middleware, handlers, resolved URLs — and the real configuration tree, with secrets masked. The project&#39;s <code>.env</code> opens in a read-only modal where secret-looking values stay masked until you reveal them — with its own find bar over the visible rows, a match counter and arrows.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/logs.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The read-only log viewer with an expanded stack trace" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Logs that follow</h3>
+                    <p>Follow single, daily or custom log files. Levels and stack traces are parsed, traces collapse until you need them, and the view is always read-only.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-files" aria-labelledby="tab-files" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/storage.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="CSV preview with search in the Storage modal" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>Your application's files</h3>
+                    <p>Every filesystem disk from <code>config/filesystems.php</code> opens its own file-manager tab: preview images, CSV, Excel, Word and PDF in place, download a whole folder as an archive, upload with a destination-first dialog that marks each replacement before it happens, and delete a file or a folder after a counted confirmation while <code>.gitignore</code>-style placeholders stay locked. Nothing is indented into a tree, so a folder ten levels deep is one click away.</p>
+                  </div>
+                </article>
               </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-soft" id="screenshots" aria-labelledby="screenshots-title">
-        <div class="wrap">
-          <div class="section-heading centered">
-            <p class="eyebrow">Screenshots</p>
-            <h2 id="screenshots-title">The actual app, not a mockup</h2>
+      <section class="section ai-section" id="ai" aria-labelledby="ai-title">
+        <div class="wrap ai-grid">
+          <div class="ai-copy">
+            <p class="eyebrow">AI &amp; MCP</p>
+            <h2 id="ai-title">Your agent can read the app.<br /><span class="accent">Only you can run it.</span></h2>
             <p class="section-lead">
-              Every frame comes from the same demo project, with fictional paths and data.
+              An optional local MCP server lets Claude Code, Cursor and other agents inspect
+              the project that is open in Forthy — the same schema, models, routes, masked
+              config and files you see — through 14 read-only tools. Nothing is exposed
+              unless you switch it on.
+            </p>
+            <ul class="ai-points">
+              <li>
+                <strong>Read-only by construction.</strong> Schema, models, routes, masked
+                config, git state, read-only SQL, project files, redacted logs and storage.
+                There is no write tool to forget about.
+              </li>
+              <li>
+                <strong>You press Run.</strong> An agent can propose a SQL query, PHP or an
+                Artisan command; it opens in a tab with a “Proposed by AI” banner and runs
+                only after your click.
+              </li>
+              <li>
+                <strong>Local and token-guarded.</strong> A <code>0600</code> unix socket and a
+                <code>0600</code> token file — no port, no API key, and nothing leaves your
+                Mac.
+              </li>
+            </ul>
+            <p class="ai-note">
+              With <code>laravel/boost</code> installed, Boost's own tools join the same
+              entry and keep their annotations. Prefer copy-paste? The AI context pack and
+              one-click Explain prompts need no server at all — and no network call.
             </p>
           </div>
-
-          <figure class="shot-wide">
-            <img
-              src="screenshots/editor.jpg"
-              width="1920"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt="PHP completion for config keys from the running application"
-            />
-            <figcaption>
-              Completions come from the running app: models, columns, relations, scopes,
-              facades, config keys, route names and Artisan commands.
-            </figcaption>
-          </figure>
-
-          <div class="shot-grid">
-            <figure class="shot-card">
+          <figure class="ai-shot">
+            <div class="window">
               <img
-                src="screenshots/welcome.jpg"
+                src="screenshots/ai.jpg"
                 width="1920"
                 height="1200"
                 loading="lazy"
                 decoding="async"
-                alt="The first-run window with no saved connections"
+                alt="Settings → AI & MCP: the local server is on, with its read-only tool groups"
               />
-              <figcaption>Welcome, before the first connection.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/database.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="The users table filtered to admins, with the structure panel"
-              />
-              <figcaption>The users table with a typed filter and its structure.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/model.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="The User model: columns, relations and scopes"
-              />
-              <figcaption>A model page: columns, casts, relations and scopes.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/artisan.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="php artisan about in a console tab"
-              />
-              <figcaption>Artisan output streaming into a console tab.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/routes.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="The /users route: middleware, resolved URL and route() helper"
-              />
-              <figcaption>A route with its middleware, resolved URL and helper.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/config.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="config/app with the application key masked"
-              />
-              <figcaption>Config keys from the running app, secrets masked.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/logs.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="The read-only log viewer with an expanded stack trace"
-              />
-              <figcaption>Logs with parsed levels and an expanded trace.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/snippets.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="The snippet library with the Revenue this month snippet open"
-              />
-              <figcaption>Snippets are saved locally and tagged when destructive.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/palette.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="Searching for user across models, tables, snippets and runs"
-              />
-              <figcaption>One palette over modules, tables, models, routes and history.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img
-                src="screenshots/settings.jpg"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="Settings: theme, font size and editor options"
-              />
-              <figcaption>Dark, light or follow the system — plus editor options.</figcaption>
-            </figure>
-          </div>
-
-          <figure class="shot-wide">
-            <img
-              src="screenshots/project.jpg"
-              width="1920"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt="Read-only project file manager with a PHP preview in the Storage modal"
-            />
-            <figcaption>
-              Project files browse the whole project folder, read-only: one tab per project,
-              folders first, every file previewed in the same modal and downloaded to this
-              Mac — hidden entries such as `.env`, `.gitignore` and `.git` included. A
-              `.env` file opens in the masked viewer, each value copyable on its own.
-              Symbolic links are never followed and nothing is ever written.
-            </figcaption>
-          </figure>
-
-          <figure class="shot-wide">
-            <img
-              src="screenshots/storage.jpg"
-              width="1920"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt="CSV preview with search in the Storage modal"
-            />
-            <figcaption>
-              Storage also opens the application's own disks: a preview stays in a modal
-              with the full path, metadata, reload and download, code is syntax-coloured up
-              to 500 KB, its find bar reports the match position and jumps between hits, any
-              folder can be saved as an archive, and deleting a file or a folder asks first.
-            </figcaption>
+            </div>
+            <span class="float-chip float-chip-lock">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+              No write tool · no port · no API key
+            </span>
           </figure>
         </div>
       </section>
@@ -478,7 +389,7 @@
             <li>Destructive code is flagged before it runs; nothing runs on import.</li>
             <li>Optional locks ask macOS — Touch ID or the Mac password — before the app or a chosen project opens. Forthy stores only a flag.</li>
             <li>A connection can be marked read-only: the app and the database session refuse writes, Artisan, Tinker, storage changes and the Docker shell, with a READ-ONLY indicator in the title bar.</li>
-            <li>Database browsing and logs are read-only; no telemetry, no accounts.</li>
+            <li>The MCP server is off by default, local and token-guarded; its tools are read-only and an agent's proposal runs only when you press Run.</li>
           </ul>
         </div>
       </section>
@@ -518,6 +429,7 @@
               <li>macOS 11 or later, Apple Silicon (arm64)</li>
               <li>PHP 8.1+ on the host — or a Docker, SSH or Kubernetes target</li>
               <li>A Laravel 10–13 project with <code>vendor/</code> installed</li>
+              <li>Optional: an MCP client (Claude Code, Cursor) and <code>laravel/boost</code> in the project</li>
             </ul>
             <h3>First launch</h3>
             <ol class="install-steps">
@@ -550,7 +462,9 @@
                 No. The PHP bridge is embedded in the app, copied into the target or
                 streamed over stdin. There is no Composer package, no route and no server
                 to deploy. For remote targets the app does need a POSIX shell and PHP in
-                the container or host.
+                the container or host. Laravel Boost is optional: if the project already
+                has it, its MCP tools join Forthy's server — Forthy never installs or runs
+                it for you.
               </p>
             </details>
             <details>
@@ -561,10 +475,22 @@
               </p>
             </details>
             <details>
-              <summary>Does it work on Intel Macs?</summary>
+              <summary>What can an AI agent do with the MCP server?</summary>
               <p>
-                Not yet — the published build is Apple Silicon only (arm64). There is no
-                separate Intel download.
+                Read. It can look at the schema, models, routes, masked config, git state,
+                read-only SQL results, project files, redacted logs and storage listings, and
+                it can propose SQL, PHP or an Artisan command. A proposal opens in a tab with
+                a “Proposed by AI” banner and executes only when you press Run — there is no
+                write tool and no auto-run.
+              </p>
+            </details>
+            <details>
+              <summary>Does the AI feature send my code anywhere?</summary>
+              <p>
+                No. The context pack is read-only Markdown you copy into a chat yourself, and
+                the MCP server is a local unix socket with a token — no port, no API key, no
+                network call. Secrets are masked before they reach either surface, and
+                <code>.env</code> values never leave the app.
               </p>
             </details>
             <details>
@@ -584,6 +510,64 @@
                 you configure.
               </p>
             </details>
+            <details>
+              <summary>What is the AI context pack?</summary>
+              <p>
+                A read-only Markdown snapshot of the project you copy into any AI chat:
+                Laravel/PHP versions, the schema, models, routes, config with secrets masked,
+                git state and the Artisan list. The log tail and storage disks are opt-in, the
+                size budget is 8–256 kB, and the dialog lists every section it had to cut.
+                No network call and no API key — the text leaves only when you paste it.
+              </p>
+            </details>
+            <details>
+              <summary>Can I use Forthy against a production database?</summary>
+              <p>
+                Mark the connection read-only: SQL writes and DDL, PHP and Tinker runs, Artisan
+                commands, Storage uploads and deletes, log clearing and the Docker shell are
+                refused by the app and by the bridge, and the database session itself is opened
+                read-only. A READ-ONLY pill stays visible, and unlocking for the session asks
+                you to type the production name first.
+              </p>
+            </details>
+            <details>
+              <summary>Does Forthy change my project?</summary>
+              <p>
+                No package, route or server is installed in the application, and the project
+                files browser is read-only. Storage writes and deletes only happen on a disk
+                you opened, after a confirmation that counts what goes with it. Laravel Boost is
+                proxied, never installed or run by Forthy.
+              </p>
+            </details>
+            <details>
+              <summary>Which MCP clients work with the server?</summary>
+              <p>
+                Any MCP client that launches a stdio command. Settings → AI &amp; MCP copies a
+                <code>claude mcp add</code> command and a JSON snippet for other clients; both
+                point at the app's own executable with <code>--mcp</code>, so the client always
+                talks to the same library. If Forthy is closed, the proxy starts it and waits
+                for the socket.
+              </p>
+            </details>
+            <details>
+              <summary>What does Forthy store on my Mac?</summary>
+              <p>
+                Connections, snippets and settings live in an encrypted local SQLCipher library;
+                the key stays in the macOS Keychain. SSH passwords are kept in memory only, logs
+                are never persisted, and exported connection files are sealed with a passphrase
+                by default. There is no telemetry and no account.
+              </p>
+            </details>
+            <details>
+              <summary>What happens when an update is available?</summary>
+              <p>
+                Forthy checks the public release feed once an hour (or on demand with
+                <strong>Check for Updates…</strong>), verifies the signature, and downloads and
+                installs only after you confirm. The restart waits while a PHP run, a SQL query
+                or an Artisan command is still going, and automatic checks can be turned off in
+                Settings → Behavior.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -592,14 +576,20 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="./" aria-label="Forthy — home">
-            <img class="brand-mark" src="favicon.svg" alt="" aria-hidden="true" width="26" height="26" />
+          <a class="brand" href="#top" aria-label="Forthy — home">
+            <img class="brand-mark" src="favicon.svg" alt="" aria-hidden="true" width="28" height="28" />
             <span>Forthy</span>
           </a>
           <p>A native Laravel workbench for macOS.</p>
           <p class="fine-print">© 2026 Forthy. All rights reserved.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
+        <nav class="footer-nav" aria-label="Product">
+          <a href="#features">Features</a>
+          <a href="#ai">AI &amp; MCP</a>
+            <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Project">
           <a href="https://github.com/stealthpro/forthy-app">GitHub</a>
           <a href="https://github.com/stealthpro/forthy-app/releases">Releases</a>
           <a href="https://github.com/stealthpro/forthy-app/blob/main/CHANGELOG.md">Changelog</a>
