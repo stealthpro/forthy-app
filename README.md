@@ -72,9 +72,10 @@ shasum -a 256 -c Forthy-macos-aarch64.zip.sha256
   schema, models, routes, masked config, git, read-only SQL, files, redacted logs and
   storage — through 14 read-only tools. An agent can propose a SQL query, PHP code or an
   Artisan command: it opens in a tab with a **Proposed by AI** banner and runs only when you
-  press Run. With `laravel/boost` installed, Boost's own tools join the same server entry.
-  Any chat can use the **AI context pack** and the one-click **Explain** prompts instead —
-  no network call, no API key.
+  press Run. With `laravel/boost` installed, Boost's own tools join the same server entry;
+  the Boost switch is a saved preference, so it can be turned on before a project is open.
+  Any chat can use the one-click **Explain** prompts in Logs, SQL and Artisan instead — no
+  network call, no API key.
 - **Command palette** — one search over modules, tables, models, routes, snippets and
   past runs.
 - **Any target** — local PHP, Docker, SSH (key or password) and Kubernetes pods,
@@ -145,7 +146,9 @@ Every frame comes from the same demo project (`acme`) with fictional paths and d
 
 Settings → **AI & MCP** turns the optional local server on, picks its read-only tool
 groups and proxies Laravel Boost when the project has it. Nothing is exposed until the
-switch is on.
+switch is on. The Workbench card shows the live state — **Live**, **Not listening** or
+**Off** — with the attached client count and whether Boost is proxied, and opens the
+section directly.
 
 ![Settings → AI & MCP: the local server is on, with its read-only tool groups](docs/screenshots/ai.jpg)
 
@@ -196,8 +199,8 @@ authentication. There is no telemetry, and your code is not sent anywhere. The o
 network request is the update check: it fetches a signed manifest from the public GitHub
 release, which reveals your IP address and the Forthy version as any HTTPS request does,
 and nothing about your projects. The optional MCP server is local (a unix socket with a
-token), and the AI context pack is text you copy yourself, so prompts and project data go
-only where you paste them. Automatic checks can be turned off in Settings → Behavior.
+token), and the **Explain** prompts are text you copy yourself, so their contents go only
+where you paste them. Automatic checks can be turned off in Settings → Behavior.
 
 ## Support
 

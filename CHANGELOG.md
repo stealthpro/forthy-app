@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.15.1 — 2026-11-30
+
+A smaller AI & MCP release: the server and its prompts stay, the copyable project snapshot
+goes, and the two surfaces that remain got clearer.
+
+- **The AI context pack is gone** — the one-click **Explain** prompts in Logs, the SQL
+  console and the Artisan dialog already copy what you are looking at into any chat, and the
+  MCP server gives an agent the project on demand, so the separate read-only snapshot was a
+  second way to do the same thing. Nothing else changed for Explain or MCP.
+- **Boost can be turned on in advance** — **Use Laravel Boost tools** is an app-wide
+  preference now: it can be saved before a project is open or before `laravel/boost` is
+  installed, and the proxy starts by itself when a project with a supported installation is
+  open. Only an installed but too-old Boost disables the switch, and the panel says why.
+- **The Workbench AI & MCP card** — a proper status card instead of a row of text: an icon,
+  a **Live** / **Not listening** / **Off** state with a dot, the client count and whether
+  Boost is proxied, plus a full-width **Open MCP settings** button that reads as a button.
+
 ## 0.15.0 — 2026-11-30
 
 An AI-native release: Forthy prepares context for the assistant you already use, with no
