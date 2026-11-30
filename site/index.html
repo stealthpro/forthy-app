@@ -14,7 +14,7 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=0.15.0" />
+    <link rel="stylesheet" href="styles.css?v=0.15.1" />
     <noscript>
       <style>
         .slider-tabs,
@@ -53,7 +53,7 @@
     />
     <meta name="twitter:image" content="https://stealthpro.github.io/forthy-app/og.jpg" />
 
-    <script src="site.js?v=0.15.0" defer></script>
+    <script src="site.js?v=0.15.1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -131,7 +131,7 @@
                 href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip"
               >
                 Download for macOS
-                <span class="button-note">v<span data-version>0.15.0</span> · arm64</span>
+                <span class="button-note">v<span data-version>0.15.1</span> · arm64</span>
               </a>
               <a class="button button-ghost" href="https://github.com/stealthpro/forthy-app">
                 View on GitHub
@@ -344,8 +344,8 @@
             </ul>
             <p class="ai-note">
               With <code>laravel/boost</code> installed, Boost's own tools join the same
-              entry and keep their annotations. Prefer copy-paste? The AI context pack and
-              one-click Explain prompts need no server at all — and no network call.
+              entry and keep their annotations. Prefer copy-paste? The one-click Explain
+              prompts in Logs, SQL and Artisan need no server at all — and no network call.
             </p>
           </div>
           <figure class="ai-shot">
@@ -438,7 +438,7 @@
               href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip"
             >
               Download Forthy
-              <span class="button-note">v<span data-version>0.15.0</span> · Apple Silicon</span>
+              <span class="button-note">v<span data-version>0.15.1</span> · Apple Silicon</span>
             </a>
             <p class="fine-print">
               <a href="https://github.com/stealthpro/forthy-app/releases">All releases</a> ·
@@ -517,10 +517,11 @@
             <details>
               <summary>Does the AI feature send my code anywhere?</summary>
               <p>
-                No. The context pack is read-only Markdown you copy into a chat yourself, and
-                the MCP server is a local unix socket with a token — no port, no API key, no
-                network call. Secrets are masked before they reach either surface, and
-                <code>.env</code> values never leave the app.
+                No. One-click Explain prompts put the visible log entry, SQL or Artisan
+                command on your clipboard for you to paste yourself, and the MCP server is a
+                local unix socket with a token — no port, no API key, no network call.
+                Secrets are masked before they reach the agent, and <code>.env</code> values
+                never leave the app.
               </p>
             </details>
             <details>
@@ -538,16 +539,6 @@
                 No. There is no telemetry and no account. Connections, snippets and
                 settings stay on your Mac; remote execution happens only on the target
                 you configure.
-              </p>
-            </details>
-            <details>
-              <summary>What is the AI context pack?</summary>
-              <p>
-                A read-only Markdown snapshot of the project you copy into any AI chat:
-                Laravel/PHP versions, the schema, models, routes, config with secrets masked,
-                git state and the Artisan list. The log tail and storage disks are opt-in, the
-                size budget is 8–256 kB, and the dialog lists every section it had to cut.
-                No network call and no API key — the text leaves only when you paste it.
               </p>
             </details>
             <details>
