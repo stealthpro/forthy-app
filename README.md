@@ -67,6 +67,14 @@ shasum -a 256 -c Forthy-macos-aarch64.zip.sha256
 - **Routes and config** — the actual route table and configuration tree of the running
   app.
 - **Logs** — follow channel and daily files, with parsed levels and stack traces.
+- **AI & MCP** — an optional local MCP server (unix socket + token, no port, no API key)
+  lets Claude Code, Cursor and other agents read the project that is open in Forthy —
+  schema, models, routes, masked config, git, read-only SQL, files, redacted logs and
+  storage — through 14 read-only tools. An agent can propose a SQL query, PHP code or an
+  Artisan command: it opens in a tab with a **Proposed by AI** banner and runs only when you
+  press Run. With `laravel/boost` installed, Boost's own tools join the same server entry.
+  Any chat can use the **AI context pack** and the one-click **Explain** prompts instead —
+  no network call, no API key.
 - **Command palette** — one search over modules, tables, models, routes, snippets and
   past runs.
 - **Any target** — local PHP, Docker, SSH (key or password) and Kubernetes pods,
@@ -175,8 +183,9 @@ only, and the optional app/connection locks store a flag while macOS performs th
 authentication. There is no telemetry, and your code is not sent anywhere. The only automatic
 network request is the update check: it fetches a signed manifest from the public GitHub
 release, which reveals your IP address and the Forthy version as any HTTPS request does,
-and nothing about your projects. Automatic checks can be turned off in Settings →
-Behavior.
+and nothing about your projects. The optional MCP server is local (a unix socket with a
+token), and the AI context pack is text you copy yourself, so prompts and project data go
+only where you paste them. Automatic checks can be turned off in Settings → Behavior.
 
 ## Support
 

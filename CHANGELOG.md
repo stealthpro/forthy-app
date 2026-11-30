@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.15.0 — 2026-11-30
+
+An AI-native release: Forthy prepares context for the assistant you already use, with no
+model inside the app, no API key and no listening port.
+
+- **AI context pack** — a read-only snapshot of the open project for any chat: runtime
+  facts, schema, models, routes, config with secrets masked, git state and the Artisan list;
+  logs and storage are opt-in. Copy it or save `.md`/`.json` — nothing leaves the machine
+  except the text you paste.
+- **Explain prompts** — the Logs viewer, the SQL console and the Artisan dialog copy a ready
+  prompt with the visible error, query or command and its project context. No model call,
+  nothing runs.
+- **MCP server** — an optional local server (unix socket + `0600` token, no TCP port, no API
+  key) lets Claude Code, Cursor and other agents read the project open in Forthy through 14
+  read-only tools: schema, models, routes, masked config, git, read-only SQL, project files,
+  redacted logs and storage. Off by default, with per-group switches and a call audit.
+- **Agents propose, you run** — with the Proposed actions group an agent can hand over a SQL
+  query, PHP code or an Artisan command. It opens in a tab or the Artisan dialog with a
+  **Proposed by AI** banner and runs only when you press Run, with the usual destructive
+  confirmation and read-only guard.
+- **Laravel Boost** — if the project has the official `laravel/boost` package, Forthy shows
+  its version and can proxy Boost's own MCP tools through the same server entry, so the
+  agent needs one server in its config. Forthy never installs or runs Boost; on a read-only
+  connection only Boost tools marked read-only are exposed.
+- **One AI & MCP section** — the context pack and the MCP server share Settings → AI & MCP;
+  the Workbench card shows whether the server is on and how many agents are attached, and
+  the command palette opens the section. The task guide is in `docs/AI.md` (English) and
+  `docs/AI.ru.md` (Russian).
+- **Fixes** — the app no longer crashes on launch when MCP was left enabled, reopening a
+  saved project publishes it to MCP tools again, and an unwritable local library now says so
+  clearly instead of reporting a raw SQLite error.
+
 ## 0.14.6 — 2026-11-28
 
 A safety release: a connection can be marked read-only, so exploring a live server cannot
