@@ -137,6 +137,14 @@ Every frame comes from the same demo project (`acme`) with fictional paths and d
 | --- | --- |
 | ![Searching for user across models, tables, snippets and runs](docs/screenshots/palette.jpg) | ![Settings: theme, font size and editor options](docs/screenshots/settings.jpg) |
 
+### AI & MCP
+
+Settings → **AI & MCP** turns the optional local server on, picks its read-only tool
+groups and proxies Laravel Boost when the project has it. Nothing is exposed until the
+switch is on.
+
+![Settings → AI & MCP: the local server is on, with its read-only tool groups](docs/screenshots/ai.jpg)
+
 ### Files and disks
 
 Storage browses the disks of the running application: previews images, CSV, Excel, Word
