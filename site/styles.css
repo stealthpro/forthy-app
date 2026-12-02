@@ -963,6 +963,21 @@ pre {
   transform: rotate(-45deg);
 }
 
+/* Download rows are links, not a checklist: no check mark glyph, just spacing. */
+.install-platforms {
+  margin: 18px 0 4px;
+  gap: 10px;
+}
+
+.install-platforms li {
+  padding-left: 0;
+  font-size: 14px;
+}
+
+.install-platforms li::before {
+  display: none;
+}
+
 .check-list li code {
   padding: 1px 5px;
   border-radius: 4px;

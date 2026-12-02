@@ -27,6 +27,43 @@
       });
   }
 
+  /* Platform-aware download -------------------------------------------- */
+
+  var downloadLinks = document.querySelectorAll("[data-download]");
+  if (downloadLinks.length) {
+    var platform = /Windows/i.test(navigator.userAgent)
+      ? "windows"
+      : /Linux/i.test(navigator.userAgent)
+        ? "linux"
+        : "macos";
+    var assets = {
+      macos: {
+        file: "Forthy-macos-aarch64.zip",
+        label: "Download for macOS",
+        arch: "Apple Silicon",
+      },
+      windows: {
+        file: "Forthy-windows-x86_64-setup.exe",
+        label: "Download for Windows",
+        arch: "x86_64",
+      },
+      linux: {
+        file: "Forthy-linux-x86_64.AppImage",
+        label: "Download for Linux",
+        arch: "x86_64 · AppImage",
+      },
+    };
+    var selected = assets[platform];
+    var base = "https://github.com/stealthpro/forthy-app/releases/latest/download/";
+    downloadLinks.forEach(function (link) {
+      link.setAttribute("href", base + selected.file);
+      var label = link.querySelector("[data-download-label]");
+      if (label) label.textContent = selected.label;
+      var arch = link.querySelector("[data-download-arch]");
+      if (arch) arch.textContent = selected.arch;
+    });
+  }
+
   /* Header state + mobile navigation ------------------------------------ */
 
   var header = document.querySelector("[data-header]");

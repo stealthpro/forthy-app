@@ -14,7 +14,7 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=0.15.1" />
+    <link rel="stylesheet" href="styles.css?v=0.16.0" />
     <noscript>
       <style>
         .slider-tabs,
@@ -53,7 +53,7 @@
     />
     <meta name="twitter:image" content="https://stealthpro.github.io/forthy-app/og.jpg" />
 
-    <script src="site.js?v=0.15.1" defer></script>
+    <script src="site.js?v=0.16.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -109,7 +109,12 @@
         <a href="#ai">AI &amp; MCP</a>
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
-        <a class="button button-primary button-small" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip">Download for macOS</a>
+        <a
+          class="button button-primary button-small"
+          data-download
+          href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip"
+          ><span data-download-label>Download</span></a
+        >
       </nav>
     </header>
 
@@ -118,7 +123,7 @@
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> macOS · Apple Silicon</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> macOS · Windows · Linux</p>
             <h1>The Laravel console<br /><span class="accent">you actually want.</span></h1>
             <p class="lead">
               Forthy is a native workbench for running PHP in the real context of your
@@ -128,17 +133,22 @@
             <div class="hero-actions">
               <a
                 class="button button-primary"
+                data-download
                 href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip"
               >
-                Download for macOS
-                <span class="button-note">v<span data-version>0.15.1</span> · arm64</span>
+                <span data-download-label>Download for macOS</span>
+                <span class="button-note"
+                  >v<span data-version>0.16.0</span> ·
+                  <span data-download-arch>arm64</span></span
+                >
               </a>
               <a class="button button-ghost" href="https://github.com/stealthpro/forthy-app">
                 View on GitHub
               </a>
             </div>
             <p class="hero-meta">
-              Free download · Proprietary license · No telemetry · macOS 11 or later
+              Free download · Proprietary license · No telemetry · macOS 11+, Windows
+              10/11, Linux
             </p>
           </div>
 
@@ -173,7 +183,7 @@
           <ul class="runtime-grid">
             <li>
               <span class="runtime-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></span>
-              <span><span class="runtime-name">Local</span><span class="runtime-note">PHP on this Mac</span></span>
+              <span><span class="runtime-name">Local</span><span class="runtime-note">PHP on this machine</span></span>
             </li>
             <li>
               <span class="runtime-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4zM4 12h16M9 7v10M13 14h4M13 16h3" /></svg></span>
@@ -417,7 +427,7 @@
             <li>Exported connection files are sealed with a passphrase by default.</li>
             <li>SSH passwords stay in memory for the session — never on disk, in a log or in argv.</li>
             <li>Destructive code is flagged before it runs; nothing runs on import.</li>
-            <li>Optional locks ask macOS — Touch ID or the Mac password — before the app or a chosen project opens. Forthy stores only a flag.</li>
+            <li>Optional locks ask the system — Touch ID on macOS, Windows Hello on Windows, polkit on Linux — before the app or a chosen project opens. Forthy stores only a flag and never sees a password.</li>
             <li>A connection can be marked read-only: the app and the database session refuse writes, Artisan, Tinker, storage changes and the Docker shell, with a READ-ONLY indicator in the title bar.</li>
             <li>The MCP server is off by default, local and token-guarded; its tools are read-only and an agent's proposal runs only when you press Run.</li>
           </ul>
@@ -428,18 +438,44 @@
         <div class="wrap install-grid">
           <div class="install-card">
             <p class="eyebrow">Download</p>
-            <h2 id="install-title">Get Forthy for macOS</h2>
+            <h2 id="install-title">Get Forthy for your OS</h2>
             <p>
-              One zip, no installer. The build is ad-hoc signed, so on the first launch
-              use <strong>right-click → Open</strong>.
+              One download per system: a zip for macOS, a per-user installer for Windows,
+              an AppImage or a <code>.deb</code> for Linux. The builds are not notarized or
+              Authenticode-signed, so the first launch asks once.
             </p>
             <a
               class="button button-primary button-block"
+              data-download
               href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip"
             >
-              Download Forthy
-              <span class="button-note">v<span data-version>0.15.1</span> · Apple Silicon</span>
+              <span data-download-label>Download Forthy</span>
+              <span class="button-note"
+                >v<span data-version>0.16.0</span> ·
+                <span data-download-arch>Apple Silicon</span></span
+              >
             </a>
+            <ul class="check-list install-platforms">
+              <li>
+                <strong>macOS</strong> ·
+                <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip">Forthy-macos-aarch64.zip</a>
+                — unzip, then right-click → Open
+              </li>
+              <li>
+                <strong>Windows</strong> ·
+                <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-windows-x86_64-setup.exe">x86_64 installer</a>
+                — unsigned: SmartScreen asks once (ARM Windows runs it under emulation)
+              </li>
+              <li>
+                <strong>Linux</strong> ·
+                <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-x86_64.AppImage">x86_64 AppImage</a>
+                /
+                <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-aarch64.AppImage">arm64 AppImage</a>
+                ·
+                <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-x86_64.deb">deb</a>
+                — AppImage self-updates, the deb is reinstalled
+              </li>
+            </ul>
             <p class="fine-print">
               <a href="https://github.com/stealthpro/forthy-app/releases">All releases</a> ·
               <a href="https://github.com/stealthpro/forthy-app/blob/main/CHANGELOG.md">Changelog</a>
@@ -449,22 +485,25 @@
               <p>
                 Download the matching <code>.sha256</code> file from the release page, then:
               </p>
-              <pre><code>shasum -a 256 -c Forthy-macos-aarch64.zip.sha256</code></pre>
+              <pre><code>shasum -a 256 -c Forthy-macos-aarch64.zip.sha256      # macOS
+sha256sum -c Forthy-linux-aarch64.AppImage.sha256     # Linux
+Get-FileHash -Algorithm SHA256 .\Forthy-windows-x86_64-setup.exe   # Windows</code></pre>
             </details>
           </div>
 
           <div class="requirements">
             <h3>Requirements</h3>
             <ul class="check-list">
-              <li>macOS 11 or later, Apple Silicon (arm64)</li>
+              <li>macOS 11+ (Apple Silicon), Windows 10 1809+/11 (x86_64) or a desktop Linux</li>
               <li>PHP 8.1+ on the host — or a Docker, SSH or Kubernetes target</li>
               <li>A Laravel 10–13 project with <code>vendor/</code> installed</li>
               <li>Optional: an MCP client (Claude Code, Cursor) and <code>laravel/boost</code> in the project</li>
             </ul>
             <h3>First launch</h3>
             <ol class="install-steps">
-              <li>Unzip the archive.</li>
-              <li>Right-click <strong>Forthy.app</strong> → <strong>Open</strong>.</li>
+              <li><strong>macOS:</strong> unzip, then right-click <strong>Forthy.app</strong> → <strong>Open</strong>.</li>
+              <li><strong>Windows:</strong> run the installer, then SmartScreen → <strong>More info</strong> → <strong>Run anyway</strong>.</li>
+              <li><strong>Linux:</strong> <code>chmod +x</code> the AppImage, or <code>sudo apt install ./Forthy-linux-&lt;arch&gt;.deb</code>.</li>
               <li>Add a connection and pick your project folder.</li>
             </ol>
           </div>
@@ -481,7 +520,7 @@
             <details>
               <summary>Is Forthy free?</summary>
               <p>
-                The macOS build is free to download and use. Forthy is proprietary
+                Every build — macOS, Windows and Linux — is free to download and use. Forthy is proprietary
                 software: redistribution and modification are not permitted. See the
                 <a href="https://github.com/stealthpro/forthy-app/blob/main/LICENSE">license</a>.
               </p>
@@ -519,7 +558,8 @@
               <p>
                 No. One-click Explain prompts put the visible log entry, SQL or Artisan
                 command on your clipboard for you to paste yourself, and the MCP server is a
-                local unix socket with a token — no port, no API key, no network call.
+                local socket (a named pipe on Windows) with a token — no port, no API key, no
+                network call.
                 Secrets are masked before they reach the agent, and <code>.env</code> values
                 never leave the app.
               </p>
@@ -537,7 +577,7 @@
               <summary>Is my code or data sent anywhere?</summary>
               <p>
                 No. There is no telemetry and no account. Connections, snippets and
-                settings stay on your Mac; remote execution happens only on the target
+                settings stay on your machine; remote execution happens only on the target
                 you configure.
               </p>
             </details>
@@ -571,12 +611,32 @@
               </p>
             </details>
             <details>
-              <summary>What does Forthy store on my Mac?</summary>
+              <summary>What does Forthy store on my machine?</summary>
               <p>
                 Connections, snippets and settings live in an encrypted local SQLCipher library;
-                the key stays in the macOS Keychain. SSH passwords are kept in memory only, logs
-                are never persisted, and exported connection files are sealed with a passphrase
-                by default. There is no telemetry and no account.
+                its key stays in the system credential store — the macOS Keychain, the Windows
+                Credential Manager or the Linux Secret Service (GNOME Keyring/KWallet). SSH
+                passwords are kept in memory only, logs are never persisted, and exported
+                connection files are sealed with a passphrase by default. There is no telemetry
+                and no account.
+              </p>
+            </details>
+            <details>
+              <summary>Windows asks for confirmation on the first launch — is that a virus?</summary>
+              <p>
+                No. The Windows build is not Authenticode-signed (there is no paid certificate
+                behind it), so SmartScreen shows “Windows protected your PC”. Choose
+                <strong>More info</strong> → <strong>Run anyway</strong>. The update payload
+                itself is signature-checked by the app, like on macOS and Linux.
+              </p>
+            </details>
+            <details>
+              <summary>How do Linux builds update?</summary>
+              <p>
+                The AppImage self-updates through the same release feed with the same signature
+                check. A <code>.deb</code> install does not self-update — reinstall the package
+                from a new release. On Windows only the NSIS-installed app updates; a portable
+                copy does not.
               </p>
             </details>
             <details>
