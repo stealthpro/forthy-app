@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.16.0 — 2026-12-02
+
+Forthy now runs on Windows and Linux with the same features it has on macOS.
+
+- **Windows and Linux builds** — an NSIS installer for Windows x86_64 (ARM Windows runs it
+  through the x86_64 emulation built into the OS) and AppImage + `.deb` for Linux x86_64 and
+  aarch64, all built from the same tag as the macOS app and published in one release.
+- **The library key lives in the system store** — Windows Credential Manager, Linux Secret
+  Service (GNOME Keyring / KWallet), macOS Keychain. A machine without a working store gets a
+  clear `library-key` error instead of a plaintext key file; the SQLCipher library itself is
+  unchanged.
+- **Locks use the system prompt** — Windows Hello on Windows, polkit on Linux, Touch
+  ID/LocalAuthentication on macOS, behind the one `ensureUnlocked` gate; a machine without a
+  policy simply cannot enable the lock.
+- **MCP over a local socket or pipe** — the read-only server listens on a unix socket with a
+  `0600` token on macOS/Linux and on a named pipe with a user-profile token on Windows;
+  `forthy --mcp` works the same way everywhere.
+- **Native PHP and tool discovery** — PATH plus Herd, Laragon, XAMPP and scoop on Windows,
+  `/usr/bin`, snap, mise/asdf and Herd Lite on Linux, Docker on all three platforms. SSH on
+  Windows uses a per-command askpass (no ControlMaster), as documented.
+- **Own window chrome and menus** — Windows and Linux draw the minimize/maximize/close
+  buttons themselves and get a **Forthy** menu (Check for Updates, Lock Now, Ask for Password
+  on Launch, Quit); macOS keeps its overlay titlebar and traffic lights.
+- **One update feed** — `latest.json` names macOS arm64, Windows x86_64 and Linux
+  x86_64/arm64; Windows updates from the NSIS installer, Linux from the AppImage.
+- **Fixes found by the Windows runs** — the project file browser no longer rejects every
+  folder on Windows (path separators), and the SSH config parser keeps Windows path
+  separators in `Include` lines.
+
+Known caveats: the Windows and Linux builds are unsigned (SmartScreen asks once; the AppImage
+needs `chmod +x`), Windows ARM64 is not shipped separately (run the x86_64 build), and the
+Windows Hello / polkit locks are covered by code and unit tests but were not verified
+interactively in CI — its VM has no Hello and its container has no polkit agent.
+
+
 ## 0.15.1 — 2026-11-30
 
 A smaller AI & MCP release: the server and its prompts stay, the copyable project snapshot

@@ -1,6 +1,6 @@
 # Forthy
 
-**A native Laravel workbench for macOS.**
+**A native Laravel workbench for macOS, Windows and Linux.**
 
 Run code in the real context of your Laravel app, inspect models, tables, routes and
 config, browse your app's files, stream Artisan and follow your logs — from a local
@@ -10,19 +10,34 @@ project, Docker, SSH or a Kubernetes pod.
 
 ## Download
 
-[**Download the latest version**](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip)
-· [All releases](https://github.com/stealthpro/forthy-app/releases) · [Website](https://stealthpro.github.io/forthy-app/)
+Every release ships macOS, Windows and Linux builds from the same tag.
+[All releases](https://github.com/stealthpro/forthy-app/releases) · [Website](https://stealthpro.github.io/forthy-app/)
 
-Apple Silicon (arm64), macOS 11 or later. The build is ad-hoc signed, so on first launch
-use **right-click → Open**. Forthy 0.7.6 and newer update themselves from inside the app:
-accept the update notice, then confirm the restart. Updating from 0.13.x converts the local
-library on first launch — keep your Keychain item named `library-key`, and export anything
-you want to move to another Mac. Verify the download with the `.sha256`
-file from the release page:
+| OS | Download | First launch | Updates |
+| --- | --- | --- | --- |
+| macOS 11+, Apple Silicon | [**Forthy-macos-aarch64.zip**](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip) | unzip, then right-click → **Open** (ad-hoc signed) | in-app updater |
+| Windows 10 1809+/11, x86_64 | [**Forthy-windows-x86_64-setup.exe**](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-windows-x86_64-setup.exe) | run the installer; SmartScreen → **More info** → **Run anyway** | in-app updater |
+| Linux x86_64 / aarch64 | [x86_64](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-x86_64.AppImage) / [arm64](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-aarch64.AppImage) AppImage, or the matching `.deb` | `chmod +x` the AppImage, or `sudo apt install ./Forthy-linux-<arch>.deb` | AppImage: in-app updater; deb: reinstall |
+
+None of the builds is notarized or Authenticode-signed, so the operating system asks once on
+first launch; the update payload itself is signature-checked by the app. ARM Windows machines
+run the x86_64 installer through the x86_64 emulation built into the OS.
+
+Forthy updates itself from inside the app: accept the update notice, then confirm the
+restart. Updating from a 0.13.x build converts the local library on first launch — export
+anything you want to move to another computer. Verify a download with the `.sha256` file
+next to it:
 
 ```bash
-shasum -a 256 -c Forthy-macos-aarch64.zip.sha256
+shasum -a 256 -c Forthy-macos-aarch64.zip.sha256            # macOS
+Get-FileHash -Algorithm SHA256 .\Forthy-windows-x86_64-setup.exe   # Windows PowerShell
+sha256sum -c Forthy-linux-aarch64.AppImage.sha256           # Linux
 ```
+
+The library key lives in the macOS Keychain, the Windows Credential Manager or the Linux
+Secret Service (GNOME Keyring / KWallet), so a Linux desktop needs a running keyring for the
+first launch. Locks use Touch ID, Windows Hello or the desktop's polkit prompt; a machine
+without one simply cannot enable the lock.
 
 ## What it does
 
@@ -67,7 +82,7 @@ shasum -a 256 -c Forthy-macos-aarch64.zip.sha256
 - **Routes and config** — the actual route table and configuration tree of the running
   app.
 - **Logs** — follow channel and daily files, with parsed levels and stack traces.
-- **AI & MCP** — an optional local MCP server (unix socket + token, no port, no API key)
+- **AI & MCP** — an optional local MCP server (unix socket or Windows named pipe + token, no port, no API key)
   lets Claude Code, Cursor and other agents read the project that is open in Forthy —
   schema, models, routes, masked config, git, read-only SQL, files, redacted logs and
   storage — through 14 read-only tools. An agent can propose a SQL query, PHP code or an
