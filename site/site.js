@@ -29,40 +29,112 @@
 
   /* Platform-aware download -------------------------------------------- */
 
-  var downloadLinks = document.querySelectorAll("[data-download]");
-  if (downloadLinks.length) {
-    var platform = /Windows/i.test(navigator.userAgent)
-      ? "windows"
-      : /Linux/i.test(navigator.userAgent)
-        ? "linux"
-        : "macos";
-    var assets = {
-      macos: {
-        file: "Forthy-macos-aarch64.zip",
-        label: "Download for macOS",
-        arch: "Apple Silicon",
-      },
-      windows: {
-        file: "Forthy-windows-x86_64-setup.exe",
-        label: "Download for Windows",
-        arch: "x86_64",
-      },
-      linux: {
-        file: "Forthy-linux-x86_64.AppImage",
-        label: "Download for Linux",
-        arch: "x86_64 · AppImage",
-      },
-    };
+  var assetBase = "https://github.com/stealthpro/forthy-app/releases/latest/download/";
+  var assets = {
+    macos: {
+      file: "Forthy-macos-aarch64.zip",
+      label: "Download for macOS",
+      arch: "Apple Silicon",
+      icon: "#i-apple",
+    },
+    windows: {
+      file: "Forthy-windows-x86_64-setup.exe",
+      label: "Download for Windows",
+      arch: "x86_64",
+      icon: "#i-windows",
+    },
+    linux: {
+      file: "Forthy-linux-x86_64.AppImage",
+      label: "Download for Linux",
+      arch: "x86_64 · AppImage",
+      icon: "#i-linux",
+    },
+    "linux-arm64": {
+      file: "Forthy-linux-aarch64.AppImage",
+      label: "Download for Linux",
+      arch: "arm64 · AppImage",
+      icon: "#i-linux",
+    },
+    "linux-deb": {
+      file: "Forthy-linux-x86_64.deb",
+      label: "Download for Linux",
+      arch: "x86_64 · .deb",
+      icon: "#i-linux",
+    },
+    "linux-arm64-deb": {
+      file: "Forthy-linux-aarch64.deb",
+      label: "Download for Linux",
+      arch: "arm64 · .deb",
+      icon: "#i-linux",
+    },
+  };
+
+  function detectedPlatform() {
+    var ua = navigator.userAgent || "";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) {
+      return /aarch64|arm64|armv8/i.test(ua) ? "linux-arm64" : "linux";
+    }
+    return "macos";
+  }
+
+  function applyPlatform(platform) {
     var selected = assets[platform];
-    var base = "https://github.com/stealthpro/forthy-app/releases/latest/download/";
-    downloadLinks.forEach(function (link) {
-      link.setAttribute("href", base + selected.file);
+    if (!selected) return;
+    document.querySelectorAll("[data-download]").forEach(function (link) {
+      link.setAttribute("href", assetBase + selected.file);
       var label = link.querySelector("[data-download-label]");
       if (label) label.textContent = selected.label;
       var arch = link.querySelector("[data-download-arch]");
       if (arch) arch.textContent = selected.arch;
+      var icon = link.querySelector("[data-download-icon] use");
+      if (icon) icon.setAttribute("href", selected.icon);
+    });
+    document.querySelectorAll("[data-download-menu] [data-asset]").forEach(function (item) {
+      var current = item.getAttribute("data-asset") === platform;
+      item.classList.toggle("is-current", current);
+      if (current) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
     });
   }
+
+  applyPlatform(detectedPlatform());
+
+  /* Download menu: one open at a time, Escape/outside click/focus leave ---- */
+
+  var downloadMenus = document.querySelectorAll("[data-download-more]");
+
+  function closeDownloadMenus(except) {
+    Array.prototype.forEach.call(downloadMenus, function (details) {
+      if (details !== except) details.open = false;
+    });
+  }
+
+  Array.prototype.forEach.call(downloadMenus, function (details) {
+    var summary = details.querySelector("summary");
+    var split = details.closest("[data-download-split]");
+    details.addEventListener("toggle", function () {
+      if (split) split.classList.toggle("menu-open", details.open);
+      if (details.open) closeDownloadMenus(details);
+    });
+    details.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      details.open = false;
+      if (summary) summary.focus();
+    });
+    details.addEventListener("focusout", function (event) {
+      if (!details.contains(event.relatedTarget)) details.open = false;
+    });
+    details.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        details.open = false;
+      });
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("[data-download-more]")) closeDownloadMenus();
+  });
 
   /* Header state + mobile navigation ------------------------------------ */
 
