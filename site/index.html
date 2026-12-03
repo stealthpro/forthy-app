@@ -14,7 +14,7 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=0.16.0" />
+    <link rel="stylesheet" href="styles.css?v=0.16.1" />
     <noscript>
       <style>
         .slider-tabs,
@@ -53,7 +53,7 @@
     />
     <meta name="twitter:image" content="https://stealthpro.github.io/forthy-app/og.jpg" />
 
-    <script src="site.js?v=0.16.0" defer></script>
+    <script src="site.js?v=0.16.1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -132,6 +132,11 @@
                 <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip" data-asset="macos">
                   <span class="ds-item-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-apple"></use></svg></span>
                   <span class="ds-item-text"><span class="ds-item-title">macOS</span><span class="ds-item-note">Apple Silicon · .zip</span></span>
+                  <span class="ds-check" aria-hidden="true">✓</span>
+                </a>
+                                                <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-x86_64.zip" data-asset="macos-x86_64">
+                  <span class="ds-item-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-apple"></use></svg></span>
+                  <span class="ds-item-text"><span class="ds-item-title">macOS</span><span class="ds-item-note">Intel · x86_64 · .zip</span></span>
                   <span class="ds-check" aria-hidden="true">✓</span>
                 </a>
                 <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-windows-x86_64-setup.exe" data-asset="windows">
@@ -217,7 +222,7 @@
                   <span class="ds-copy">
                     <span class="ds-label" data-download-label>Download for macOS</span>
                     <span class="button-note"
-                      >v<span data-version>0.16.0</span> ·
+                      >v<span data-version>0.16.1</span> ·
                       <span data-download-arch>Apple Silicon</span></span
                     >
                   </span>
@@ -240,6 +245,11 @@
                     <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip" data-asset="macos">
                       <span class="ds-item-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-apple"></use></svg></span>
                       <span class="ds-item-text"><span class="ds-item-title">macOS</span><span class="ds-item-note">Apple Silicon · .zip</span></span>
+                      <span class="ds-check" aria-hidden="true">✓</span>
+                    </a>
+                    <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-x86_64.zip" data-asset="macos-x86_64">
+                      <span class="ds-item-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-apple"></use></svg></span>
+                      <span class="ds-item-text"><span class="ds-item-title">macOS</span><span class="ds-item-note">Intel · x86_64 · .zip</span></span>
                       <span class="ds-check" aria-hidden="true">✓</span>
                     </a>
                     <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-windows-x86_64-setup.exe" data-asset="windows">
@@ -587,7 +597,7 @@
                 <span class="ds-copy">
                   <span class="ds-label" data-download-label>Download Forthy</span>
                   <span class="button-note"
-                    >v<span data-version>0.16.0</span> ·
+                    >v<span data-version>0.16.1</span> ·
                     <span data-download-arch>Apple Silicon</span></span
                   >
                 </span>
@@ -610,6 +620,11 @@
                   <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip" data-asset="macos">
                     <span class="ds-item-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-apple"></use></svg></span>
                     <span class="ds-item-text"><span class="ds-item-title">macOS</span><span class="ds-item-note">Apple Silicon · .zip</span></span>
+                    <span class="ds-check" aria-hidden="true">✓</span>
+                  </a>
+                  <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-x86_64.zip" data-asset="macos-x86_64">
+                    <span class="ds-item-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-apple"></use></svg></span>
+                    <span class="ds-item-text"><span class="ds-item-title">macOS</span><span class="ds-item-note">Intel · x86_64 · .zip</span></span>
                     <span class="ds-check" aria-hidden="true">✓</span>
                   </a>
                   <a class="ds-item" href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-windows-x86_64-setup.exe" data-asset="windows">
@@ -645,7 +660,9 @@
               <li>
                 <strong>macOS</strong> ·
                 <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip">Forthy-macos-aarch64.zip</a>
-                — unzip, then right-click → Open
+                (Apple Silicon) /
+                <a href="https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-x86_64.zip">Forthy-macos-x86_64.zip</a>
+                (Intel) — unzip, then right-click → Open
               </li>
               <li>
                 <strong>Windows</strong> ·
@@ -680,7 +697,7 @@ Get-FileHash -Algorithm SHA256 .\Forthy-windows-x86_64-setup.exe   # Windows</co
           <div class="requirements">
             <h3>Requirements</h3>
             <ul class="check-list">
-              <li>macOS 11+ (Apple Silicon), Windows 10 1809+/11 (x86_64) or a desktop Linux</li>
+              <li>macOS 11+ (Apple Silicon or Intel), Windows 10 1809+/11 (x86_64) or a desktop Linux</li>
               <li>PHP 8.1+ on the host — or a Docker, SSH or Kubernetes target</li>
               <li>A Laravel 10–13 project with <code>vendor/</code> installed</li>
               <li>Optional: an MCP client (Claude Code, Cursor) and <code>laravel/boost</code> in the project</li>
@@ -714,10 +731,9 @@ Get-FileHash -Algorithm SHA256 .\Forthy-windows-x86_64-setup.exe   # Windows</co
             <details>
               <summary>Which platforms and architectures are supported?</summary>
               <p>
-                macOS 11+ on Apple Silicon (arm64) — an Intel build is not offered; Windows
-                10 1809+ / 11 on x86_64, where ARM Windows runs the installer under its own
-                emulation; and Linux on x86_64 or arm64, as an AppImage or a
-                <code>.deb</code>.
+                macOS 11+ on Apple Silicon (arm64) or Intel (x86_64); Windows 10 1809+ / 11
+                on x86_64, where ARM Windows runs the installer under its own emulation; and
+                Linux on x86_64 or arm64, as an AppImage or a <code>.deb</code>.
               </p>
             </details>
             <details>

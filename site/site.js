@@ -98,7 +98,24 @@
     });
   }
 
-  applyPlatform(detectedPlatform());
+  var initialPlatform = detectedPlatform();
+  applyPlatform(initialPlatform);
+
+  // Chrome can tell Apple Silicon from Intel on macOS (Safari keeps the Intel
+  // user-agent string on every Mac), so refine the arm64 default when the
+  // browser reports the architecture. An Intel Mac cannot run the arm64 bundle.
+  if (
+    initialPlatform === "macos" &&
+    navigator.userAgentData &&
+    typeof navigator.userAgentData.getHighEntropyValues === "function"
+  ) {
+    navigator.userAgentData
+      .getHighEntropyValues(["architecture"])
+      .then(function (values) {
+        if (values && values.architecture === "x86") applyPlatform("macos-x86_64");
+      })
+      .catch(function () {});
+  }
 
   /* Download menu: one open at a time, Escape/outside click/focus leave ---- */
 
