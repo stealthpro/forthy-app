@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.16.1 — 2026-12-03
+
+Intel Macs get their own build, every installer carries the license texts it distributes, and
+the download page picks the right file for your machine.
+
+- **Intel Macs are supported** — a native `x86_64` build for `Forthy-macos-x86_64.zip` ships
+  next to the Apple Silicon one, with its own signed update payload; the in-app updater and
+  `latest.json` know both architectures, so an Intel Mac updates itself like any other build.
+- **Third-party license texts travel inside the app** — the macOS app bundle, the Windows
+  installer and the Linux AppImage and `.deb` now contain the OSS notices they distribute, not
+  only the separate `Forthy-<version>-licenses.zip` asset. Nothing changes in the UI; the
+  notices are simply where the licenses require them to be.
+- **The download page chooses for you** — the main button shows your system's icon and the
+  matching build, and the arrow next to it lists every other build (macOS Apple Silicon and
+  Intel, Windows, Linux AppImage and `.deb`). The same button appears in the site header and
+  the install section.
+- **Faster releases** — the five-platform release build now takes about 15 minutes instead of
+  48 (one shared frontend build, warm caches and the Windows build overlapping the Linux
+  ones), so fixes reach the update feed sooner.
+
+The Windows and Linux builds are still unsigned, and the Windows Hello / polkit locks are
+covered by code and unit tests but not verified interactively in CI.
+
 ## 0.16.0 — 2026-12-02
 
 Forthy now runs on Windows and Linux with the same features it has on macOS.

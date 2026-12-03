@@ -16,6 +16,7 @@ Every release ships macOS, Windows and Linux builds from the same tag.
 | OS | Download | First launch | Updates |
 | --- | --- | --- | --- |
 | macOS 11+, Apple Silicon | [**Forthy-macos-aarch64.zip**](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-aarch64.zip) | unzip, then right-click → **Open** (ad-hoc signed) | in-app updater |
+| macOS 11+, Intel | [**Forthy-macos-x86_64.zip**](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-macos-x86_64.zip) | unzip, then right-click → **Open** (ad-hoc signed) | in-app updater |
 | Windows 10 1809+/11, x86_64 | [**Forthy-windows-x86_64-setup.exe**](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-windows-x86_64-setup.exe) | run the installer; SmartScreen → **More info** → **Run anyway** | in-app updater |
 | Linux x86_64 / aarch64 | [x86_64](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-x86_64.AppImage) / [arm64](https://github.com/stealthpro/forthy-app/releases/latest/download/Forthy-linux-aarch64.AppImage) AppImage, or the matching `.deb` | `chmod +x` the AppImage, or `sudo apt install ./Forthy-linux-<arch>.deb` | AppImage: in-app updater; deb: reinstall |
 
@@ -29,7 +30,8 @@ anything you want to move to another computer. Verify a download with the `.sha2
 next to it:
 
 ```bash
-shasum -a 256 -c Forthy-macos-aarch64.zip.sha256            # macOS
+shasum -a 256 -c Forthy-macos-aarch64.zip.sha256            # macOS Apple Silicon
+shasum -a 256 -c Forthy-macos-x86_64.zip.sha256             # macOS Intel
 Get-FileHash -Algorithm SHA256 .\Forthy-windows-x86_64-setup.exe   # Windows PowerShell
 sha256sum -c Forthy-linux-aarch64.AppImage.sha256           # Linux
 ```
@@ -196,7 +198,7 @@ config files.
 
 ## Requirements
 
-- macOS 11 or later (Apple Silicon)
+- macOS 11 or later (Apple Silicon or Intel)
 - PHP 8.1+ on the host, or a Docker, SSH or Kubernetes target
 - A Laravel 10–13 project
 
