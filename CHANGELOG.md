@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.16.2 — 2026-12-04
+
+Duplicate a line or a selection in the editor with the shortcut you already know from PhpStorm.
+
+- **`⌘D` / `Ctrl+D` duplicates** — in the PHP editor and in the SQL console. With a selection
+  the selected text is copied right after itself and the copy stays selected, so pressing it
+  again keeps duplicating; without a selection the current line is duplicated below with the
+  caret in the same column. A last line without a trailing newline gets one, CRLF files stay
+  CRLF, and several carets duplicate all of their lines in one undo step. Read-only source
+  tabs ignore the key.
+- **Faster releases for Windows and Linux** — the Windows build no longer spends time on LTO
+  and skips a duplicate `npm ci`, and both Linux architectures build at the same time, so a
+  release reaches the update feed sooner.
+
+The Windows and Linux builds are still unsigned.
+
 ## 0.16.1 — 2026-12-03
 
 Intel Macs get their own build, every installer carries the license texts it distributes, and
