@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.16.3 — 2026-12-04
+
+The window has one top row instead of two, and the Linux window buttons become native circles.
+
+- **The application menu moves into the titlebar** on Linux and Windows — the native GTK/HMENU
+  menu bar above the window is gone; a **☰** menu in the titlebar holds **Check for Updates…**,
+  **Lock Now**, **Ask for Password on Launch** and **Quit Forthy**. `Ctrl+Shift+L` locks the app
+  without a native accelerator. macOS keeps its system menu bar unchanged.
+- **Linux window buttons look like GNOME** — minimize, maximize and close are 25 px circles with
+  crisp CSS-painted glyphs and the Adwaita red close on hover, inset from the window edge instead
+  of glued to it. Windows keeps its familiar strips.
+
+The Windows and Linux builds are still unsigned.
+
 ## 0.16.2 — 2026-12-04
 
 Duplicate a line or a selection in the editor with the shortcut you already know from PhpStorm.
