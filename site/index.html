@@ -14,7 +14,7 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=0.16.3" />
+    <link rel="stylesheet" href="styles.css?v=0.17.0" />
     <noscript>
       <style>
         .slider-tabs,
@@ -53,7 +53,7 @@
     />
     <meta name="twitter:image" content="https://stealthpro.github.io/forthy-app/og.jpg" />
 
-    <script src="site.js?v=0.16.3" defer></script>
+    <script src="site.js?v=0.17.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -222,7 +222,7 @@
                   <span class="ds-copy">
                     <span class="ds-label" data-download-label>Download for macOS</span>
                     <span class="button-note"
-                      >v<span data-version>0.16.3</span> ·
+                      >v<span data-version>0.17.0</span> ·
                       <span data-download-arch>Apple Silicon</span></span
                     >
                   </span>
@@ -364,6 +364,7 @@
               <button type="button" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" tabindex="-1" class="slider-tab">Logs</button>
               <button type="button" role="tab" id="tab-storage" aria-controls="panel-storage" aria-selected="false" tabindex="-1" class="slider-tab">Storage</button>
               <button type="button" role="tab" id="tab-docker" aria-controls="panel-docker" aria-selected="false" tabindex="-1" class="slider-tab">Docker</button>
+              <button type="button" role="tab" id="tab-terminal" aria-controls="panel-terminal" aria-selected="false" tabindex="-1" class="slider-tab">Terminal</button>
             </div>
 
             <div class="slider-viewport" data-slider-viewport>
@@ -456,6 +457,15 @@
                   <div class="slider-copy">
                     <h3>Docker</h3>
                     <p>When the project runs inside a container, the Docker module lists that runtime's containers with ports, status and Compose labels. Open a read-only info modal with image, command, mounts and working directory, follow Logs in a tab, or open a real interactive Exec shell — a PTY keeps colours, arrow-key history and Ctrl+C working.</p>
+                  </div>
+                </article>
+                <article class="slider-panel" role="tabpanel" id="panel-terminal" aria-labelledby="tab-terminal" aria-hidden="true">
+                  <figure class="window">
+                    <img src="screenshots/terminal.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Host terminal: a shell on this Mac in the project folder, with pwd and ls output" />
+                  </figure>
+                  <div class="slider-copy">
+                    <h3>A real terminal, wherever the project lives</h3>
+                    <p>Open a host shell from the titlebar, the <strong>+</strong> menu, the command palette or <code>⇧⌘T</code> / <code>Ctrl+Shift+T</code>: this Mac for Local and Docker projects, the server&#39;s login shell for SSH, or a <code>kubectl exec</code> shell inside the project&#39;s pod. It is the same interactive terminal as Docker Exec — colours, history, resize, 5,000 lines of scrollback — and names the target before the first shell opens. Closing the tab ends the shell; a read-only connection refuses it.</p>
                   </div>
                 </article>
               </div>
@@ -568,7 +578,7 @@
             <li>SSH passwords stay in memory for the session — never on disk, in a log or in argv.</li>
             <li>Destructive code is flagged before it runs; nothing runs on import.</li>
             <li>Optional locks ask the system — Touch ID on macOS, Windows Hello on Windows, polkit on Linux — before the app or a chosen project opens. Forthy stores only a flag and never sees a password.</li>
-            <li>A connection can be marked read-only: the app and the database session refuse writes, Artisan, Tinker, storage changes and the Docker shell, with a READ-ONLY indicator in the title bar.</li>
+            <li>A connection can be marked read-only: the app and the database session refuse writes, Artisan, Tinker, storage changes, the Docker shell and the host terminal, with a READ-ONLY indicator in the title bar.</li>
             <li>The MCP server is off by default, local and token-guarded; its tools are read-only and an agent's proposal runs only when you press Run.</li>
           </ul>
         </div>
@@ -597,7 +607,7 @@
                 <span class="ds-copy">
                   <span class="ds-label" data-download-label>Download Forthy</span>
                   <span class="button-note"
-                    >v<span data-version>0.16.3</span> ·
+                    >v<span data-version>0.17.0</span> ·
                     <span data-download-arch>Apple Silicon</span></span
                   >
                 </span>
