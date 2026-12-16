@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.17.0 — 2026-12-16
+
+A real terminal on the project's machine — this Mac, the SSH server or the Kubernetes pod.
+
+- **Host terminal** — open a shell from the titlebar, the **+** new-tab menu, the command
+  palette or `⇧⌘T` / `Ctrl+Shift+T`. Local and Docker projects open a shell on this Mac in
+  the project folder; SSH opens the server's login shell in the project folder (or the
+  server's home when PHP runs in a container there); Kubernetes opens a shell in the
+  project's pod with `kubectl exec`. The first shell names its target and asks once;
+  opening it again focuses the same tab instead of starting a second shell.
+- **The same interactive terminal as Docker Exec** — colours, command history, `Ctrl+C`,
+  resize, 5,000 lines of scrollback, both themes and the Settings terminal font size. SSH
+  and pod shells get a UTF-8 locale and `stty iutf8`, so non-ASCII typing and Backspace
+  behave there too. **Restart** reopens an exited shell and a failed start shows **Retry**.
+- **Safe by default** — closing the tab, closing or switching the connection, or quitting
+  kills the shell. Tabs are session state: they are never written to the workspace or
+  reopened after a restart. A read-only connection disables the button and menu entry and
+  refuses the start in Rust; **Allow writes for this session** unlocks it until the session
+  ends.
+
+The Windows and Linux builds are still unsigned.
+
 ## 0.16.3 — 2026-12-04
 
 The window has one top row instead of two, and the Linux window buttons become native circles.

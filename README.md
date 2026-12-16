@@ -109,14 +109,25 @@ without one simply cannot enable the lock.
   history and typing in any keyboard layout work), and open tabs stay alive while you
   switch around. The shell starts at a compact 11 px with tight line spacing, and
   **Settings → Appearance → Terminal font size** resizes it live.
+- **Host terminal** — a real interactive shell on the project's machine, opened from the
+  titlebar, the **+** new-tab menu, the command palette or `⇧⌘T` / `Ctrl+Shift+T`: this
+  Mac's shell in the project folder for Local and Docker projects, the server's login shell
+  for SSH, and a `kubectl exec` shell in the project's pod for Kubernetes. The first shell
+  names its target and asks once; opening it again focuses the same tab. It shares the
+  Docker Exec terminal — colours, command history, `Ctrl+C`, resize, 5,000 lines of
+  scrollback, both themes and the terminal font size setting — and runs SSH and pod shells
+  with a UTF-8 locale and `stty iutf8` so non-ASCII typing and Backspace behave. Closing
+  the tab, closing the connection or quitting kills the shell; **Restart** reopens an
+  exited one, and a failed start shows **Retry**. Tabs are session state and are never
+  written to the workspace.
 - **Read-only connections** — the connection dialog can mark a connection read-only:
   SQL writes and DDL, PHP and Tinker runs, Artisan commands, Storage uploads and deletes,
-  log clearing and the Docker shell are refused by the app and by the bridge, and the
-  database sessions themselves are opened read-only. A `READ-ONLY` pill in the title bar
-  (plus a status-bar entry and shields on the cards and in Workbench) shows the policy;
-  **Allow writes for this session…** unlocks it until you close, switch or lock the
-  connection, and the unlock is never saved. A production connection asks you to type its
-  name before unlocking.
+  log clearing, the Docker shell and the host terminal are refused by the app, by Rust and
+  by the bridge, and the database sessions themselves are opened read-only. A `READ-ONLY`
+  pill in the title bar (plus a status-bar entry and shields on the cards and in Workbench)
+  shows the policy; **Allow writes for this session…** unlocks it until you close, switch or
+  lock the connection, and the unlock is never saved. A production connection asks you to
+  type its name before unlocking.
 - **Locks** — optionally ask macOS to authenticate with Touch ID or the Mac account
   password before the app opens or before a chosen project does. Locked connections stay
   marked, and Forthy stores only a flag — never a password.
@@ -158,6 +169,18 @@ Every frame comes from the same demo project (`acme`) with fictional paths and d
 | SQL console | Docker |
 | --- | --- |
 | ![SQL console with a two-statement script and both result sets](docs/screenshots/sql.jpg) | ![The Docker module: containers with state, ports and Compose labels, and an Exec shell](docs/screenshots/docker.jpg) |
+
+### Host terminal
+
+A real shell on the project's machine — this Mac for Local and Docker projects, the
+server's login shell for SSH, or a `kubectl exec` shell in the project's pod. Open it from
+the titlebar button, the **+** new-tab menu, the command palette or `⇧⌘T` / `Ctrl+Shift+T`;
+the first shell names its target and asks once. It uses the same interactive terminal as
+Docker Exec, keeps running while you switch tabs, and ends when you close the tab, close
+the connection or quit. Read-only connections refuse it until you allow writes for the
+session.
+
+![Host terminal: a shell on this Mac in the project folder, with pwd and ls output](docs/screenshots/terminal.jpg)
 
 ### AI & MCP
 
